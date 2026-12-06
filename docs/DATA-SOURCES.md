@@ -46,7 +46,7 @@
 
 | 元件 | 授權 | 用途 |
 |---|---|---|
-| `FunAudioLLM/Fun-CosyVoice3-0.5B-2512` | Apache-2.0 | 基底模型；**flow / hifgan 直接用其預訓練，未微調** |
+| `FunAudioLLM/Fun-CosyVoice3-0.5B-2512` | Apache-2.0 | 基底模型；**flow / hifigan 直接用其預訓練，未微調** |
 | `FunAudioLLM/CosyVoice` | Apache-2.0 | 上游訓練／推論程式碼 |
 | CAM++ `campplus.onnx` | 隨基底模型發布 | 聲紋 embedding（聚類分說話者） |
 
