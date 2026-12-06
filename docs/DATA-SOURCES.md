@@ -52,7 +52,7 @@
 
 ## 4. 本倉發佈的模型權重
 
-- 檔名 `llm_epoch_17_whole.pt`（966MB，bf16，**只有 LLM**；flow/hifgan 請用官方預訓練）
+- 檔名 `llm_epoch_17_whole.pt`（966MB，bf16，**只有語言模型段 llm**；flow / hifigan 請用官方預訓練）
 - 發佈於本倉 **Releases**，因單檔上限切成 **25 片**（24×40MB＋5.75MB），`sh scripts/get_model.sh` 會下載、逐片驗證並組合。
 - 授權：基底 Apache-2.0；訓練料 SuíSiann 允許**商業與非商業的語音合成訓練**，須註明資料出處（見 `docs/LICENSE.md`）。
   「SA 是否及於模型權重」**待確認**，商用前建議向意傳科技確認。
