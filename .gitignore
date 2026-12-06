@@ -1,0 +1,32 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+
+# 原始資料：只讓 LFS 追蹤的壓縮檔進倉，其他（解壓產物、暫存）一律擋掉
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/**/*.zip
+!data/raw/**/*.tar
+!data/raw/**/*.tar.gz
+!data/raw/**/*.tgz
+
+# 管線產物一律不進倉（可重現）
+data/processed/*
+!data/processed/.gitkeep
+exp/
+eval_out/
+*.log
+
+# 模型與資料一律不入庫
+*.pt
+*.onnx
+*.wav
+*.mp3
+*.tar
+part_*
+SHA256SUMS.txt
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep

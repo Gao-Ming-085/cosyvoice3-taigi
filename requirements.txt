@@ -1,0 +1,7 @@
+# 官方 CosyVoice 用 conda + requirements.txt；這裡只列我們這層管線的依賴。
+# 訓練端請以官方 repo 的 requirements.txt 為準（torch 版本要對得上）。
+numpy>=1.24
+pandas>=2.0
+soundfile>=0.12
+pyarrow>=14
+tqdm>=4.66
