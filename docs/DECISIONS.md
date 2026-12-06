@@ -78,7 +78,7 @@ git push
 `scripts/run_suisiann.sh`（parquet 打包 → DeepSpeed 訓 LLM）。初版 `archive/plan-v0/` 的
 01–06 管線（Kaldi / parquet / 自寫 train.sh）是計畫期寫的，**從未跑過**，保留供對照。
 
-## D7（2026-12-05）只訓 LLM，flow / hifgan 用官方預訓練
+## D7（2026-12-05）只訓 LLM，flow / hifigan 用官方預訓練
 先把「發音對不对」這條路走通，再動音色。代價見 FINDINGS F5：音色會向基底模型的國語腔回歸。
 
 ## D8（2026-12-05）破音用「語料詞表檢查器」治，不用人工規則
