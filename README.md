@@ -9,7 +9,7 @@
 | 項目 | 狀態 |
 |---|---|
 | 資料 | SuíSiann 0.2.1，聲紋聚類後取**單說話者 3,244 支 / 4.58 小時**（dev 100 支） |
-| 訓練 | LLM 全量 SFT（DeepSpeed），flow / hifgan **未訓**，用官方預訓練 |
+| 訓練 | TTS 的語言模型段（`llm`）全量 SFT（DeepSpeed），flow / hifgan **未訓**，用官方預訓練 |
 | 可用 checkpoint | epoch 17（人耳最佳；CV loss 已從 ep15 的 6.13 升到 ep17 的 6.81＝過擬合） |
 | 效果 | 台語音與變調大致正確，整段故事可聽；**破音集中在「語料沒出現過的詞」** |
 | 產出工具 | [`scripts/hokkien_rewrite.py`](scripts/hokkien_rewrite.py)：寫稿前檢查器，把國語味詞換成語料實際用的詞，並點名高風險破音字 |
@@ -31,7 +31,7 @@ curl -L -O https://tongan-puntiunn.ithuan.tw/SuiSiann/SuiSiann-0.2.1.tar && tar 
 # 2. 轉成 CosyVoice3 訓練格式（含聲紋聚類分說話者 → 挑最大群當單人音色）
 CV_ROOT=$PWD ./cv3/bin/python scripts/prep.py
 
-# 3. 訓練 LLM（flow/hifgan 用官方預訓練，不訓）
+# 3. 訓練：只微調 TTS 的語言模型段（llm）；聲學 flow / 聲碼器 hifgan 用官方預訓練，不訓
 bash scripts/run_suisiann.sh train
 
 # 4. 試聽：訓練前 vs 訓練後同文本對照
@@ -69,7 +69,7 @@ base 平均 4.5 秒、微調後 3.7 秒：base 是國語一字一音的節奏，
 
 ```
 scripts/prep.py              語料 → CosyVoice3 格式（聲紋聚類挑說話者）
-scripts/run_suisiann.sh      訓練入口（parquet 打包 → DeepSpeed 訓 LLM）
+scripts/run_suisiann.sh      訓練入口（parquet 打包 → DeepSpeed 微調 llm 段）
 scripts/genab.py             訓練前/後同文本對照試聽
 scripts/gentest.py           詞層級破音測試
 scripts/hokkien_rewrite.py   寫稿檢查器（語料統計決定換不換）

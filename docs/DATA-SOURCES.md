@@ -40,8 +40,7 @@
 注意 CC0 條款含**禁止辨識說話者**；且其實測 62.9% 句子 ≤3 字，
   當不了主訓練料。
 - **未進訓練**：Mozilla Common Voice 27.0 `nan-tw`（CC0-1.0）僅用於語言辨識稽核。
-- **未採用**：`adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien`（授權為 `other`，未逐條確認）、
-  Breeze TTS 2（只支援中英文，做不出台語）。
+- **未採用**：`adi-gov-tw/Taiwan-Tongues-ASR-CE-dataset-hokkien`（授權為 `other`，未逐條確認）。
 
 ## 3. 模型與程式碼
 

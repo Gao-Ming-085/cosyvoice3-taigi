@@ -6,7 +6,6 @@
 | D2 | 資料走 **git-lfs 推到本倉 `data/raw/`**，不走 private HF | 2026-12-03 | 見下方「上傳須知」；LFS 額度是瓶頸 |
 | D3 | **SuíSiann 的 NC 授權不用**於訓練資料 | 2026-12-03 | ⚠️ 2026-12-05 作廢：那是計畫期假設。實際訓練 100% 用 SuíSiann 0.2.1（官方 tar），未用 CV。見 D11 |
 | D4 | v1 輸入文字用**純漢字**，不用漢羅並列 | 2026-12-03 | `02_clean.py` 丟拉丁字母的規則成立；本字優先、罕用字走 variant-map |
-| D5 ⚠️已更正 | Breeze TTS 2 留著 — 但**它不能講台語**，使用者喜歡的是它講**中文**時的台灣口音 | 2026-12-03 | 它只是**口味座標**，不是評測基準；原本的 A/B 對照設計已撤回 |
 
 ## 上傳須知（D2）
 
@@ -32,18 +31,15 @@ git push
 **如果把解壓後的資料夾也推了**：LFS 額度一爆，之後每次 clone 都會失敗。
 那種情況改推 zip，並把解壓資料從 LFS 移除後重推。
 
-## D5 的更正：Breeze TTS 2 不支援台語
+## 評測基準的更正（原 D5，2026-12-03 拍／2026-12-05 更正）
 
-**我原本寫錯了。** 查 `BreezeBlue/Breeze-TTS-2` 模型卡：
-
-> 🌏 **Bilingual Support** — Generates natural English and Chinese speech with a single model.
-
-只有**英文與中文（國語）**，沒有閩南語／台語。使用者喜歡的是它**講中文時的台灣口音** —
+**我原本寫錯了。** 原本打算找一個現成的**商業中文 TTS** 當口味對照組，查模型卡後發現它
+只有英文與中文（國語），**沒有閩南語／台語**。使用者喜歡的其實是它**講中文時的台灣口音** —
 那是**口音層**的偏好（聲調輪廓、語氣、節奏），不是語言層的能力。
 
 ### 撤回
 
-❌ 原本設計的「同一批句子，CosyVoice3 微調版 vs Breeze 原版盲聽比較」**無效**：
+❌ 原本設計的「同一批句子，CosyVoice3 微調版 vs 該商業 TTS 盲聽比較」**無效**：
 兩者輸出的是**不同語言**，沒有「同一批句子」可講。拿國語的自然度去比台語，
 比出來的差異全是語言差異，不是模型好壞。
 
@@ -55,30 +51,10 @@ git push
 | **未微調的 CosyVoice3 + `请用闽南话表达`** | 「微調到底有沒有用」的對照組 | `06_infer.py` 的 `--models base sft_*` 矩陣已內建 |
 | 人工 20 句盲聽 | CER 測不到腔調；正字率與自然度只能靠聽 | 評測流程 |
 
-### Breeze 的殘留價值
+### 評測提問因此要改
 
-只剩**口味座標**這一項：它把使用者要的「台灣感」定位在**口音**，不是「換一個模型」。
-所以台語模型的評測提問要改成 —「這個人講台語時，有沒有那種我們熟悉的台灣腔調質感」，
-而不是「像不像 Breeze」。
-
----
-
-## 授權更正：Breeze 不是「完全不能商用」
-
-我先前在 `docs/LICENSE.md` 寫得太絕對。模型卡原文：
-
-> Model weights, checkpoints, adapters, derivative models, and **self-hosted outputs** are
-> governed separately by the BreezeBlue Research and Non-Commercial License.
->
-> If you have an active paid subscription, **outputs you generate through BreezeBlue's
-> hosted platform or API at breezeblue.ai can be used commercially**, subject to our Terms
-> of Service. A paid subscription does not grant commercial rights to the open-weight model
-> or self-hosted outputs.
-
-正確說法：**自架權重與自架輸出 → 不能商用；付費訂閱走託管 API 的輸出 → 可商用。**
-差別在於「擁有模型」跟「租用服務」。後者仍是租：價格、ToS、可用性与資料流向都不在我們手上，
-而且它本來就做不出台語，所以對本專案沒有幫助 — 但如果哪天要做**台灣腔國語**的產品，
-那是一條合法可商用的捷徑（代價是租的）。
+使用者要的「台灣感」定位在**口音**，不是「換一個模型」。所以台語模型的評測提問是 —
+「這個人講台語時，有沒有那種我們熟悉的台灣腔調質感」，而不是「像不像某個現成服務」。
 
 ---
 
@@ -93,7 +69,7 @@ git push
 | 難易 | 跨語言：要對齊語言 + 固定音色 | **同語言、只換口音** → 資料需求低一個數量級 |
 | 基底模型適配度 | CosyVoice3 有 `请用闽南话表达` 先驗 ✅ | CosyVoice3 本來就會國語，只是大陸腔 ✅ |
 | 資料 | CV 27.0 nan-tw（24h、詞表朗讀） | 台灣國語朗讀／對話語料，可選範圍大得多 |
-| 可商用替代 Breeze | 是（Breeze 根本做不到台語） | 是，且 Apache-2.0 是「擁有」而非「租用」 |
+| 可商用性 | 是（Apache-2.0） | 是，且 Apache-2.0 是「擁有」而非「租用」 |
 
 **兩條都用同一個 CosyVoice3 基底、同一套管線**，差別只在資料與 instruct。
 所以「先做哪個」是排程問題，不是架構問題。
