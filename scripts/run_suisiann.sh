@@ -2,8 +2,8 @@
 CV_ROOT="${CV_ROOT:-$HOME/cv}"
 ARCHIVE="${ARCHIVE:-$HOME/cv-ckpt}"
 # SuíSiann 台語 SFT：正式流程（llm -> flow -> hifigan）
-# 這台的 hostname「兩張 12GB 卡」解析到無效位址 0.0.11.254，torchrun/torchelastic 會把
-# MASTER_ADDR 設成 hostname 而卡死，所以手動起 rank、把 MASTER_ADDR 釘 127.0.0.1。
+# 這台的 hostname 沒在 DNS 註冊、會解析到一個無效位址，torchrun/torchelastic 把
+# MASTER_ADDR 設成 hostname 就會卡死，所以手動起 rank、把 MASTER_ADDR 釘 127.0.0.1。
 set -e
 cd "$(dirname "$0")"
 . ./path.sh
